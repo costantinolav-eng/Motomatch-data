@@ -1,0 +1,16 @@
+Nel progetto MotoMatch (Expo / React Native), predisponi la struttura modulare per Google AdMob e consenso UMP/GDPR senza modificare normalizeMoto.js, MotoCard.js, MotoImage.js e src/utils/amazonAffiliate.js.
+
+Vincolo importante: l'app deve continuare a girare in Expo Go senza errori, quindi NON importare ancora 'react-native-google-mobile-ads' a runtime e NON installare dipendenze nuove.
+
+Requisiti:
+1. Crea src/config/adsConfig.js con:
+   - ADS_ENABLED = false (flag globale per attivare gli annunci solo in build dedicata)
+   - placeholder chiari per androidAppId, iosAppId, bannerUnitIdAndroid, bannerUnitIdIos (stringhe vuote)
+2. Crea src/services/adsConsent.js con una funzione asincrona stub requestAdsConsentAndInit() che ritorna { canRequestAds: false, initialized: false } e commenti su dove collegare il consenso UMP e MobileAds().initialize() quando si farà il development build.
+3. Crea src/components/AdBannerSlot.js che:
+   - usa useAppTheme() per i colori di sfondo/bordo
+   - se !enabled o !unitId ritorna null
+   - include un commento chiaro sul punto in cui montare <BannerAd /> di react-native-google-mobile-ads
+4. Inserisci <AdBannerSlot /> in fondo alla schermata principale del catalogo (solo fuori dalla FlatList / non dentro MotoCard) passando enabled={ADS_ENABLED} così al momento resta invisibile e non altera il layout.
+5. Alla fine elencami solo i file creati/modificati.
+6.
